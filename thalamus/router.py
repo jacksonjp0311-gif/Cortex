@@ -9,7 +9,7 @@ from .classifier import classify
 from .models import RoutePlan, ThalamicRequest
 
 
-LANES = ("source", "symbols", "structure", "tests", "documentation", "decisions", "episodes", "git", "runtime", "failures", "configuration", "security", "cross_repository")
+LANES = ("source", "symbols", "structure", "tests", "documentation", "decisions", "episodes", "git", "runtime", "failures", "configuration", "security", "cross_repository", "agents")
 
 INTENT_LANES: dict[str, tuple[str, ...]] = {
     "debug": ("source", "tests", "failures", "runtime", "git", "structure"),
@@ -31,6 +31,7 @@ INTENT_LANES: dict[str, tuple[str, ...]] = {
         "configuration",
     ),
     "memory_maintenance": ("episodes", "decisions", "runtime", "git"),
+    "agent_surfaces": ("agents", "episodes", "decisions", "runtime"),
     "unknown": ("source", "documentation", "structure"),
 }
 
