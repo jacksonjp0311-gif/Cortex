@@ -16,6 +16,7 @@ INTENT_SIGNALS: dict[str, tuple[str, ...]] = {
     "historical_inquiry": ("history", "yesterday", "previous", "when", "commit", "changed"),
     "repository_orientation": ("where", "find", "locate", "entrypoint", "orient", "overview"),
     "memory_maintenance": ("consolidate", "replay", "memory", "maintain", "prune"),
+    "agent_surfaces": ("bot", "agent", "threshold", "brute", "swarm", "organ", "transcript"),
 }
 
 
