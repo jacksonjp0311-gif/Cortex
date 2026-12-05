@@ -72,6 +72,10 @@ MCP: `cortex_organism`, `cortex_breathe`
 
 Capability-free. No auto-execution. No mutation grant.
 
+## Agents lane
+
+Thalamus now includes an `agents` lane that indexes bot transcripts and receipt surfaces (Threshold, Brute Reviewer, Method Lab, etc.) alongside source and episodes. Governance bots can query it read-only. The lane is advisory; it grants no mutation or authorization authority.
+
 ## Claim boundary
 
 Organism interlink is an engineering co-process metaphor for unified session
