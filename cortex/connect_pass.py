@@ -44,6 +44,7 @@ def gather_connect_metrics(
     organism: dict[str, Any] | None = None,
     activation: str | None = None,
     block: bool | None = None,
+    agent_surfaces_source: Any | None = None,
 ) -> dict[str, Any]:
     """Fold packet surfaces into one connect-pass metric vector."""
 
@@ -58,6 +59,16 @@ def gather_connect_metrics(
     geometry = context.get("geometry") or {}
     surprise = surprise or efficiency.get("surprise") or {}
     organism = organism or context.get("organism") or {}
+    # DRAFT agent-surfaces contract (read-only; Open when no source configured).
+    agent_surfaces = (organism.get("body") or {}).get("agent_surfaces")
+    if not isinstance(agent_surfaces, dict):
+        from .agent_surfaces import collect_agent_surfaces
+
+        agent_surfaces = collect_agent_surfaces(
+            agent_surfaces_source
+            if agent_surfaces_source is not None
+            else context.get("agent_surfaces_source")
+        )
 
     paths = [
         str(item.get("path") or "")
@@ -140,6 +151,7 @@ def gather_connect_metrics(
             "paths": paths,
         },
         "geometry_zero_point": bool(geometry.get("zero_point")),
+        "agent_surfaces": agent_surfaces,
         "organism_pulse": organism.get("pulse"),
         "organism_phase": organism.get("phase")
         or (organism.get("body") or {}).get("identity", {}).get("phase"),

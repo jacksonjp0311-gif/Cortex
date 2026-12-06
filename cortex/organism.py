@@ -47,6 +47,7 @@ def build_organism(
     cortex_version: str = "",
     phase: str = "systole",
     event_count: int | None = None,
+    agent_surfaces: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compose one organism state from already-computed packet surfaces."""
 
@@ -61,6 +62,11 @@ def build_organism(
     protocol = context.get("agent_protocol") or {}
     evidence = context.get("evidence") or []
     surprise = surprise or efficiency.get("surprise") or {}
+    if not isinstance(agent_surfaces, dict):
+        # DRAFT contract: read-only; every metric is Open when no source is set.
+        from .agent_surfaces import collect_agent_surfaces
+
+        agent_surfaces = collect_agent_surfaces(context.get("agent_surfaces_source"))
 
     session_id = (session or {}).get("session_id") or (
         (context.get("active_focus") or {}).get("session_id")
@@ -242,6 +248,7 @@ def build_organism(
         "memory": memory,
         "intention": intention,
         "conscience": conscience,
+        "agent_surfaces": agent_surfaces,
         "reflexes": reflexes,
     }
     pulse = _h(body)
