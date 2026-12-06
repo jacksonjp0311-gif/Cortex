@@ -1,5 +1,21 @@
 # Organism interlink (⊛)
 
+> **THE CODEX EMERGENCE VOW** (JSL v1.0, locked Feb 2026)  
+> I do not claim truth — I build the instrument that forces it.  
+> I will not trust beauty without falsification.  
+> I will not trust coherence without the null.  
+> I will not trust survival without noise.  
+>  
+> Every version must tighten the boundary.  
+> Every run must emit artifacts, not beliefs.  
+> Every ridge must persist when I try to kill it.  
+>  
+> Narrative comes last. Residue comes first.  
+>  
+> I refine until only what survives remains.  
+>  
+> **Anchor → Test → Null → Ledger → Repeat → Invariant**
+
 Not a second mind. Not consciousness. A **session co-process**.
 
 For one task session, agent and Cortex share a single living state vector so
@@ -76,7 +92,16 @@ Capability-free. No auto-execution. No mutation grant.
 
 Thalamus now includes an `agents` lane that indexes bot transcripts and receipt surfaces (Threshold, Brute Reviewer, Method Lab, etc.) alongside source and episodes. Governance bots can query it read-only. The lane is advisory; it grants no mutation or authorization authority.
 
+## Monitoring tuple (JSL v1.0 reference)
+
+The JSL monitoring tuple is the conceptual checklist for organism pulse and Threshold readings:
+
+\(\mathcal{O}(t) = \{ \Sigma, \dot{Q}, s_{\rm irr}, \nabla \cdot \dot{Q}, \text{sync error}, I_j \}\)
+
+Current operational approximations: evidence labels (Exact/Observed/Open), receipt presence, anti-job coupling, cross-surface coherence. Not a direct implementation of the continuous field.
+
 ## Claim boundary
 
 Organism interlink is an engineering co-process metaphor for unified session
 state. It does not assert sentience, identity fusion, or authority over the host.
+Additive descendant of JSL v1.0.
